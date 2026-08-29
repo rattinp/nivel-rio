@@ -1,0 +1,260 @@
+:root {
+  --azul-header: #0e4c74;
+  --navy-deep: #0a2f47;
+  --bg: #f4f8fa;
+  --celeste: #3fa9cc;
+  --celeste-suave: #eaf5f9;
+  --ambar: #c9821f;
+  --rojo: #c0392b;
+  --verde-estable: #3f7a5a;
+  --texto: #16232b;
+  --texto-suave: #55707d;
+  --borde: #dde8ec;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+
+.app__header {
+  background: linear-gradient(135deg, var(--azul-header), var(--navy-deep));
+  color: #fff;
+  padding: 20px 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 6px 16px rgba(10, 47, 71, 0.18);
+}
+
+.app__header-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 20px;
+  letter-spacing: -1px;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.app__subtitle {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+}
+
+/* ---------- Main / cards ---------- */
+
+.app__main {
+  flex: 1;
+  padding: 20px 16px 8px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.app__estado {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  margin-top: 40px;
+}
+
+.app__estado--error {
+  color: var(--rojo);
+}
+
+.app__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 560px) {
+  .app__cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.app__actualizado {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  margin: 14px 0 0;
+}
+
+/* ---------- River card ---------- */
+
+.river-card {
+  position: relative;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid var(--borde);
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(14, 76, 116, 0.06);
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+}
+
+.river-card__content {
+  position: relative;
+  z-index: 2;
+  padding: 18px 18px 16px;
+  flex: 1;
+}
+
+.river-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 10px;
+}
+
+.river-card__ciudad {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--celeste);
+}
+
+.river-card__nombre {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.river-card__nivel {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--navy-deep);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.river-card__unidad {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  margin-left: 4px;
+}
+
+.river-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.78rem;
+}
+
+.river-card__tendencia {
+  font-weight: 700;
+}
+
+.river-card__tendencia--subiendo {
+  color: var(--ambar);
+}
+
+.river-card__tendencia--bajando {
+  color: var(--celeste);
+}
+
+.river-card__tendencia--estable {
+  color: var(--verde-estable);
+}
+
+.river-card__hora {
+  color: var(--texto-suave);
+}
+
+/* Franja de nivel de agua: altura fija, se llena de abajo hacia
+   arriba según el nivel medido. Puramente ilustrativo. */
+
+.river-card__gauge {
+  position: relative;
+  height: 34px;
+  background: var(--celeste-suave);
+  flex-shrink: 0;
+}
+
+.river-card__gauge-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, var(--celeste), var(--azul-header));
+  color: var(--celeste);
+  transition: height 0.6s ease;
+}
+
+.river-card__wave-svg {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  width: 200%;
+  height: 12px;
+  animation: ola 6s linear infinite;
+}
+
+@keyframes ola {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .river-card__wave-svg {
+    animation: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.app__footer {
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--texto-suave);
+  padding: 18px 20px 22px;
+  line-height: 1.4;
+}
